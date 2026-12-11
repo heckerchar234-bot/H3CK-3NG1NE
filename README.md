@@ -1,140 +1,106 @@
-<!-- Thanks soushimiya for this README template! -->
-<!-- Improved compatibility of back to top link: See: https://github.com/othneildrew/Best-README-Template/pull/73 -->
 <a id="readme-top"></a>
-<!--
-*** Thanks for checking out the Best-README-Template. If you have a suggestion
-*** that would make this better, please fork the repo and create a pull request
-*** or simply open an issue with the tag "enhancement".
-*** Don't forget to give the project a star!
-*** Thanks again! Now go create something AMAZING! :D
--->
 
-
-
-<!-- PROJECT SHIELDS -->
+<!-- PROJECT SHIELDS (replace YOUR_USER with your GitHub username) -->
 [![Contributors][contributors-shield]][contributors-url]
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
+[![License][license-shield]][license-url]
 
-
-
-<!-- PROJECT LOGO -->
 <br />
 <div align="center">
-  <a href="https://github.com/Psych-Slice/P-Slice">
-    <img src="art/banner.png" alt="Logo" width="300" height="200">
-  </a>
 
-<h3 align="center">P-Slice Engine</h3>
+<h3 align="center">H3CK 3NG1NE</h3>
 
   <p align="center">
-    Crossover between Psych Engine and newer versions of FNF (also known as V-Slice)
+    A Friday Night Funkin' engine forked from P-Slice, built to run mods and characters from other engines.
     <br />
-    <a href="https://github.com/Psych-Slice/P-Slice/wiki"><strong>Explore the Wiki »</strong></a>
-    <br />
-    <br />
+    <a href="https://github.com/YOUR_USER/H3CK-3NG1NE/issues">Report Bug or Request Feature</a>
     ·
-    <a href="https://github.com/Psych-Slice/P-Slice/issues">Report Bug or Request Feature</a>
-    ·
-    <a href="https://github.com/Psych-Slice/P-Slice/pulls">Create Pull Request</a>
+    <a href="https://github.com/YOUR_USER/H3CK-3NG1NE/pulls">Create Pull Request</a>
   </p>
 </div>
 
 #### Made With
 <img src="https://img.shields.io/badge/-HAXE-262626.svg?logo=haxe&style=for-the-badge">
 
-
-<!-- ABOUT THE PROJECT -->
 ## About
 
-P-Slice engine is a crossover between Psych Engine and the newest version of Friday Night Funkin.
+H3CK 3NG1NE is a fork of [P-Slice](https://github.com/Psych-Slice/P-Slice), which is itself a crossover between Psych Engine and newer versions of Friday Night Funkin' (V-Slice).
 
-It's meant to bring new visuals and features from newer versions of FNF and make changes to the existing ones to make them feel closer to the ones in the V-Slice.
+The goal is one engine that can load content made for the other popular engines, so players and modders don't have to convert everything by hand.
+
+> **Status:** early development. Everything under "Roadmap" is a goal, not a finished feature.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Features
-| V-Slice's freeplay menu | Results screen|
-|-|-|
-|![](https://github.com/Psych-Slice/misc/blob/main/showcase/freeplay.png?raw=true) | ![](https://github.com/Psych-Slice/misc/blob/main/showcase/result.png?raw=true)|
-|Character selector|Pausable cutscenes|
-|![](https://github.com/Psych-Slice/misc/blob/main/showcase/character.png?raw=true)|![](https://github.com/Psych-Slice/misc/blob/main/showcase/pause.png?raw=true)|
-|Pico|Player editor|
-|![](https://github.com/Psych-Slice/misc/blob/main/showcase/pico.png?raw=true)|![](https://github.com/Psych-Slice/misc/blob/main/showcase/playerEditor.png?raw=true)|
-<!-- GETTING STARTED -->
-## Getting Started
+## Roadmap
 
-Pre-built engine can be downloaded from [GameBanana](https://gamebanana.com/mods/535203).
-Also, Nightly/Beta builds can be downloaded from [Github Actions](https://github.com/Psych-Slice/P-Slice/actions/workflows/main.yml). (You need to make a Github account.)
+- [ ] Rebrand the P-Slice fork as H3CK 3NG1NE
+- [ ] Automatic mod format detection (Psych, V-Slice, Codename)
+- [ ] Psych Engine mods and characters (native base through P-Slice)
+- [ ] V-Slice mods and characters (adapter)
+- [ ] Codename Engine mods and characters (adapter)
+- [ ] Custom States support in mods (`ModState`-style loader, aiming for compatibility with each engine's scripted states)
+- [ ] In-game credits menu
+- [ ] GitHub Actions build for Android
 
+All loaded content will be translated into one internal format, so the rest of the engine doesn't need to know which engine a mod came from.
 
-If you wanna compile this engine, Please check out <a href="#build">here!</a>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<a id="build"></a>
 ## Building
+
+H3CK 3NG1NE inherits P-Slice's build process.
+
 ### Dependencies
 * git
 * (Windows-only) Microsoft Visual Studio Community
 * (Linux-only) VLC
 * Haxe (4.3.6 or greater)
 
+Head into the `setup` folder in the root of this repository and run the setup script:
+- `Windows.bat` for Windows
+- `Unix.sh` for Mac/Linux
 
-(If you are using windows)
-After installing git, it is RECOMMENDED that you open up a command prompt window and type the following
-  ```sh
-  curl -# -O https://download.visualstudio.microsoft.com/download/pr/3105fcfe-e771-41d6-9a1c-fc971e7d03a7/8eb13958dc429a6e6f7e0d6704d43a55f18d02a253608351b6bf6723ffdaf24e/vs_Community.exe
-vs_Community.exe --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.Windows10SDK.19041 -p
-  ```
-
-head into the setup folder located in the root directory of this repository, and execute the setup script:
-- ```Windows.bat```  for Windows.
-- ```Unix.sh``` for Mac/Linux.
-
-
-Run
-   ```sh
-   lime test <platform>
-   ```
-   where ```<platform>``` gets replaced with windows, linux, or mac (I also like to add ```-final``` flag, but you should be fine without it)
+Then run:
+```sh
+lime test <platform>
+```
+where `<platform>` is `windows`, `linux`, or `mac`.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- CONTRIBUTING -->
-## Contributing
+## Credits
 
-### Branches
-`master` is the repository's main branch. It contains a PE 1.0 flavor of P-Slice and is the most maintained version.
+H3CK 3NG1NE would not exist without the work of other people and projects. Huge thanks to:
 
-`master-dev` same as `master`, but it is used for development so it might contain less stable builds.
+* **[P-Slice](https://github.com/Psych-Slice/P-Slice)**, the engine this project is forked from, and its contributors.
+* **[Psych Engine](https://github.com/ShadowMario/FNF-PsychEngine)** by ShadowMario and contributors.
+* **[Codename Engine](https://github.com/CodenameCrew/CodenameEngine)** by the CodenameCrew, used as a reference for its mod structure and scripted states. Any code taken from it keeps its credit in the source and here.
+* **[hscript-improved](https://github.com/CodenameCrew/hscript-improved)** by the CodenameCrew, a fork of HScript.
+* **[Friday Night Funkin'](https://github.com/FunkinCrew/Funkin)** by The Funkin' Crew Inc. and everyone behind V-Slice.
+* **[HaxeFlixel](https://haxeflixel.com/)** and the Haxe community.
+* **[Claude](https://claude.ai)** by Anthropic, AI assistant that helped plan and write parts of this project.
 
-`pe-0.6.3` works the same way, but built on Psych 0.6.3. Note that it may contain some bugs not present in the master version.
-
-`pe-0.6.3-dev` same as `pe-0.6.3`, but it is used for development so it might contain less stable builds.
+If you think your work should be credited here and it isn't, please open an issue and it will be added.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-
-<!-- LICENSE -->
 ## License
 
-Distributed under the Apache License 2.0. See [Licence](https://github.com/Psych-Slice/blob/P-Slice/master/LICENSE) for more information.
+Distributed under the Apache License 2.0, same as P-Slice. See `LICENSE` for more information.
+Files taken from other projects keep their original license and author notices.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-
-
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/Psych-Slice/P-Slice.svg?style=for-the-badge
-[contributors-url]: https://github.com/Psych-Slice/P-Slice/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/Psych-Slice/P-Slice.svg?style=for-the-badge
-[forks-url]: https://github.com/Psych-Slice/P-Slice/forks
-[https://github.com/Psych-Slice/P-Slice/forks]: https://github.com/Psych-Slice/P-Slice/network/members
-[stars-shield]: https://img.shields.io/github/stars/Psych-Slice/P-Slice.svg?style=for-the-badge
-[stars-url]: https://github.com/Psych-Slice/P-Slice/stargazers
-[issues-shield]: https://img.shields.io/github/issues/Psych-Slice/P-Slice.svg?style=for-the-badge
-[issues-url]: https://github.com/Psych-Slice/P-Slice/issues
-[license-shield]: https://img.shields.io/github/license/Psych-Slice/P-Slice.svg?style=for-the-badge
-[license-url]: https://github.com/Psych-Slice/P-Slice/blob/master/LICENSE.txt!
+[contributors-shield]: https://img.shields.io/github/contributors/YOUR_USER/H3CK-3NG1NE.svg?style=for-the-badge
+[contributors-url]: https://github.com/YOUR_USER/H3CK-3NG1NE/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/YOUR_USER/H3CK-3NG1NE.svg?style=for-the-badge
+[forks-url]: https://github.com/YOUR_USER/H3CK-3NG1NE/forks
+[stars-shield]: https://img.shields.io/github/stars/YOUR_USER/H3CK-3NG1NE.svg?style=for-the-badge
+[stars-url]: https://github.com/YOUR_USER/H3CK-3NG1NE/stargazers
+[issues-shield]: https://img.shields.io/github/issues/YOUR_USER/H3CK-3NG1NE.svg?style=for-the-badge
+[issues-url]: https://github.com/YOUR_USER/H3CK-3NG1NE/issues
+[license-shield]: https://img.shields.io/github/license/YOUR_USER/H3CK-3NG1NE.svg?style=for-the-badge
+[license-url]: https://github.com/YOUR_USER/H3CK-3NG1NE/blob/master/LICENSE
