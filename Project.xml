@@ -5,13 +5,13 @@
 	xsi:schemaLocation="http://lime.openfl.org/project/1.0.4 http://lime.openfl.org/xsd/project-1.0.4.xsd">
 	<!-- _________________________ Application Settings _________________________ -->
 
-	<app unless="PROFILE_BUILD || mobile" title="Friday Night Funkin': P-Slice Engine"
+	<app unless="PROFILE_BUILD || mobile" title="H3CK 3NG1NE"
 		file="PSliceEngine" packageName="com.mikolka9144.pslice" package="com.mikolka9144.pslice"
 		main="Main" version="3.4.2" company="mikolka9144" />
-	<app if="PROFILE_BUILD" title="P-Slice Engine Profiling build" file="PSliceEngine"
+	<app if="PROFILE_BUILD" title="H3CK 3NG1NE Profiling build" file="PSliceEngine"
 		packageName="com.mikolka9144.testPslice" package="com.mikolka9144.testPslice" main="Main"
 		version="3.4.2" company="mikolka9144" />
-	<app if="mobile" unless="PROFILE_BUILD" title="P-Slice Engine" file="PSliceEngine"
+	<app if="mobile" unless="PROFILE_BUILD" title="H3CK 3NG1NE" file="PSliceEngine"
 		packageName="com.mikolka9144.pslice" package="com.mikolka9144.pslice" main="Main"
 		version="3.4.2" company="mikolka9144" />
 	<!--Switch

@@ -159,6 +159,8 @@ class HScript extends Iris
 		set('Countdown', backend.BaseStage.Countdown);
 		set('PlayState', PlayState);
 		set('Paths', Paths);
+		set('ModState', h3ck.states.ModState); // H3CK 3NG1NE: modified
+		set('H3ck', h3ck.H3ck); // H3CK 3NG1NE: modified
 		set('StorageUtil', StorageUtil);
 		set('Conductor', Conductor);
 		set('ClientPrefs', ClientPrefs);

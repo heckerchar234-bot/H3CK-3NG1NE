@@ -1,23 +1,11 @@
 <a id="readme-top"></a>
 
-<!-- PROJECT SHIELDS (replace YOUR_USER with your GitHub username) -->
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![License][license-shield]][license-url]
-
-<br />
 <div align="center">
 
 <h3 align="center">H3CK 3NG1NE</h3>
 
   <p align="center">
     A Friday Night Funkin' engine forked from P-Slice, built to run mods and characters from other engines.
-    <br />
-    <a href="https://github.com/YOUR_USER/H3CK-3NG1NE/issues">Report Bug or Request Feature</a>
-    ·
-    <a href="https://github.com/YOUR_USER/H3CK-3NG1NE/pulls">Create Pull Request</a>
   </p>
 </div>
 
@@ -30,28 +18,32 @@ H3CK 3NG1NE is a fork of [P-Slice](https://github.com/Psych-Slice/P-Slice), whic
 
 The goal is one engine that can load content made for the other popular engines, so players and modders don't have to convert everything by hand.
 
-> **Status:** early development. Everything under "Roadmap" is a goal, not a finished feature.
+> **Status:** early development. The code compiles (type-checked against P-Slice) and the converters were tested on real Codename and V-Slice files, but it has **not been played in-game yet**. Expect bugs.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Roadmap
+## What works so far
 
-- [ ] Rebrand the P-Slice fork as H3CK 3NG1NE
-- [ ] Automatic mod format detection (Psych, V-Slice, Codename)
-- [ ] Psych Engine mods and characters (native base through P-Slice)
-- [ ] V-Slice mods and characters (adapter)
-- [ ] Codename Engine mods and characters (adapter)
-- [ ] Custom States support in mods (`ModState`-style loader, aiming for compatibility with each engine's scripted states)
-- [ ] In-game credits menu
-- [ ] GitHub Actions build for Android
+| Feature | Status |
+|-|-|
+| Psych mods | Native, through P-Slice |
+| V-Slice characters (`data/characters/*.json`) | Converted on load |
+| V-Slice charts (`data/songs/<id>/<id>-chart.json` + `-metadata.json`) | Converted on load with P-Slice's own converter |
+| Codename characters (`data/characters/*.xml`) | Converted on load |
+| Codename charts (`songs/<id>/charts/<diff>.json` + `meta.json`) | Converted on load (no BPM changes or gf notes yet) |
+| Codename song audio (`songs/<id>/song/Inst.ogg`) | Found automatically |
+| Custom States (`data/states/<Name>.hx`) | `ModState`, opened with `ModState.open('Name')` |
+| Mod format detection | `H3ck.formatOf('mods/MyMod')` from scripts, not used automatically yet |
 
-All loaded content will be translated into one internal format, so the rest of the engine doesn't need to know which engine a mod came from.
+Still missing: songs from other engines showing up in Freeplay without a Psych week file, stages and scripts from other engines, BPM changes in Codename charts, an in-game credits menu.
+
+Details and limits are in [docs/MODS.md](docs/MODS.md).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Building
 
-H3CK 3NG1NE inherits P-Slice's build process.
+H3CK 3NG1NE inherits P-Slice's build process, including its GitHub Actions workflow (desktop and Android builds).
 
 ### Dependencies
 * git
@@ -69,6 +61,8 @@ lime test <platform>
 ```
 where `<platform>` is `windows`, `linux`, or `mac`.
 
+Android builds come from the GitHub Actions workflow (`.github/workflows/main.yml`).
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Credits
@@ -77,30 +71,18 @@ H3CK 3NG1NE would not exist without the work of other people and projects. Huge 
 
 * **[P-Slice](https://github.com/Psych-Slice/P-Slice)**, the engine this project is forked from, and its contributors.
 * **[Psych Engine](https://github.com/ShadowMario/FNF-PsychEngine)** by ShadowMario and contributors.
-* **[Codename Engine](https://github.com/CodenameCrew/CodenameEngine)** by the CodenameCrew, used as a reference for its mod structure and scripted states. Any code taken from it keeps its credit in the source and here.
-* **[hscript-improved](https://github.com/CodenameCrew/hscript-improved)** by the CodenameCrew, a fork of HScript.
+* **[Codename Engine](https://github.com/CodenameCrew/CodenameEngine)** by the CodenameCrew. Only its mod layout and file formats are supported here, no source code was copied.
 * **[Friday Night Funkin'](https://github.com/FunkinCrew/Funkin)** by The Funkin' Crew Inc. and everyone behind V-Slice.
-* **[HaxeFlixel](https://haxeflixel.com/)** and the Haxe community.
+* **[hscript-iris](https://github.com/pisayesiwsi/hscript-iris)**, **[HaxeFlixel](https://haxeflixel.com/)** and the Haxe community.
 * **[Claude](https://claude.ai)** by Anthropic, AI assistant that helped plan and write parts of this project.
 
-If you think your work should be credited here and it isn't, please open an issue and it will be added.
+The full list with licenses is in [THIRD_PARTY.md](THIRD_PARTY.md). If you think your work should be credited here and it isn't, please open an issue and it will be added.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## License
 
-Distributed under the Apache License 2.0, same as P-Slice. See `LICENSE` for more information.
+Distributed under the Apache License 2.0, same as P-Slice. See `LICENSE` for more information and `NOTICE` for attributions.
 Files taken from other projects keep their original license and author notices.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-[contributors-shield]: https://img.shields.io/github/contributors/YOUR_USER/H3CK-3NG1NE.svg?style=for-the-badge
-[contributors-url]: https://github.com/YOUR_USER/H3CK-3NG1NE/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/YOUR_USER/H3CK-3NG1NE.svg?style=for-the-badge
-[forks-url]: https://github.com/YOUR_USER/H3CK-3NG1NE/forks
-[stars-shield]: https://img.shields.io/github/stars/YOUR_USER/H3CK-3NG1NE.svg?style=for-the-badge
-[stars-url]: https://github.com/YOUR_USER/H3CK-3NG1NE/stargazers
-[issues-shield]: https://img.shields.io/github/issues/YOUR_USER/H3CK-3NG1NE.svg?style=for-the-badge
-[issues-url]: https://github.com/YOUR_USER/H3CK-3NG1NE/issues
-[license-shield]: https://img.shields.io/github/license/YOUR_USER/H3CK-3NG1NE.svg?style=for-the-badge
-[license-url]: https://github.com/YOUR_USER/H3CK-3NG1NE/blob/master/LICENSE

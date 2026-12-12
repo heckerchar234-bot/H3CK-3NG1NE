@@ -91,7 +91,7 @@ class Paths
 		return returnSound('music/$key', modsAllowed);
 
 	inline static public function inst(song:String, ?modsAllowed:Bool = true):Sound
-		return returnSound('${formatToSongPath(song)}/Inst', 'songs', modsAllowed);
+		return returnSound(h3ck.compat.AudioPaths.song('${formatToSongPath(song)}/Inst'), 'songs', modsAllowed); // H3CK 3NG1NE: modified
 
 	inline static public function voices(song:String, postfix:String = null, ?modsAllowed:Bool = true):Sound
 	{
@@ -99,7 +99,7 @@ class Paths
 		if (postfix != null)
 			songKey += '-' + postfix;
 		// trace('songKey test: $songKey');
-		return returnSound(songKey, 'songs', modsAllowed, false);
+		return returnSound(h3ck.compat.AudioPaths.song(songKey), 'songs', modsAllowed, false); // H3CK 3NG1NE: modified
 	}
 
 	inline static public function soundRandom(key:String, min:Int, max:Int, ?modsAllowed:Bool = true)

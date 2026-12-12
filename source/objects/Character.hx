@@ -104,7 +104,9 @@ class Character extends FlxSprite
 		var characterPath:String = 'characters/$character.json';
 
 		var path:String = Paths.getPath(characterPath, TEXT);
-		if (!NativeFileSystem.exists(path))
+		// H3CK 3NG1NE: modified, try characters made for V-Slice / Codename before giving up
+		var h3ckAdapted:Dynamic = NativeFileSystem.exists(path) ? null : h3ck.compat.CharacterAdapter.tryLoad(character);
+		if (h3ckAdapted == null && !NativeFileSystem.exists(path))
 		{
 			path = Paths.getSharedPath('characters/' + DEFAULT_CHARACTER + '.json'); //If a character couldn't be found, change him to BF just to prevent a crash
 			missingCharacter = true;
@@ -114,7 +116,7 @@ class Character extends FlxSprite
 
 		try
 		{
-			loadCharacterFile(Json.parse(NativeFileSystem.getContent(path)));
+			loadCharacterFile(h3ckAdapted != null ? h3ckAdapted : Json.parse(NativeFileSystem.getContent(path)));
 		}
 		catch(e:Dynamic)
 		{

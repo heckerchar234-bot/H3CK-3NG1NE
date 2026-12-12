@@ -147,6 +147,12 @@ class Song
 
 		if(NativeFileSystem.exists(_lastPath))
 			rawData = NativeFileSystem.getContent(_lastPath);
+		else
+		{
+			// H3CK 3NG1NE: modified, try charts made for V-Slice / Codename when there is no Psych chart
+			var h3ckChart:SwagSong = h3ck.compat.ChartAdapter.tryLoad(formattedSong, formattedFolder);
+			if(h3ckChart != null) return h3ckChart;
+		}
 
 
 		return rawData != null ? parseJSON(rawData, jsonInput) : null;
